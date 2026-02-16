@@ -13,6 +13,7 @@ class Settings:
 
     def __init__(self) -> None:
         """Initialize settings and validate required variables."""
+        self.openai_api_key: str = self._get_required_env("OPENAI_API_KEY")
         self.model_name: str = os.getenv("MODEL_NAME", "gpt-4o-mini")
         
         self.jira_base_url: Optional[str] = os.getenv("JIRA_BASE_URL")
