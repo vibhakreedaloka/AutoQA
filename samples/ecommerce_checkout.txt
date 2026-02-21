@@ -1,0 +1,85 @@
+Requirement ID: REQ-2026-ECOM-001
+Title: E-Commerce Checkout Process
+
+Description:
+Implement a comprehensive checkout flow for an online shopping platform that handles multiple payment methods, shipping options, and promotional codes.
+
+Functional Requirements:
+
+1. Shopping Cart Management
+   - Users must be able to add/remove items from cart
+   - Cart must display real-time price calculations
+   - Cart must persist across sessions for logged-in users
+   - Maximum 50 items per cart
+   - Out-of-stock items should be automatically removed
+
+2. Checkout Process
+   - Users can checkout as guest or logged-in user
+   - Guest users must provide email for order confirmation
+   - Shipping address validation required (US addresses only)
+   - Billing address can be same as shipping or different
+   - Address autocomplete must be available
+
+3. Payment Methods
+   - Support credit/debit cards (Visa, Mastercard, Amex)
+   - Support PayPal integration
+   - Support gift cards and store credit
+   - Multiple payment methods can be combined for single order
+   - Card details must be validated before submission
+   - CVV is required for all card transactions
+
+4. Promotional Codes
+   - Single promo code per order
+   - Codes can provide percentage discount (5-50%) or fixed amount ($5-$100)
+   - Codes can have minimum order value requirement
+   - Codes can be item-specific or cart-wide
+   - Expired codes must show clear error message
+   - Invalid codes must not crash the system
+
+5. Order Review and Confirmation
+   - Final review page must show all items, quantities, prices
+   - Tax calculation based on shipping address
+   - Shipping cost calculation based on weight and destination
+   - Order total must be clearly displayed
+   - Terms and conditions acceptance required
+   - Email confirmation sent within 1 minute of order placement
+
+Non-Functional Requirements:
+
+1. Performance
+   - Checkout process must complete within 5 seconds under normal load
+   - System must handle 10,000 concurrent checkout sessions
+   - Payment processing must timeout after 30 seconds
+
+2. Security
+   - All payment data must be encrypted (PCI-DSS compliant)
+   - SSL certificate required for checkout pages
+   - No credit card data stored in database
+   - Session timeout after 15 minutes of inactivity during checkout
+
+3. Usability
+   - Mobile-responsive design required
+   - Progress indicator showing checkout steps
+   - Inline validation for form fields
+   - Clear error messages for all failure scenarios
+
+4. Reliability
+   - 99.9% uptime during business hours
+   - Failed transactions must not charge customer
+   - Inventory must be locked during checkout to prevent overselling
+
+Edge Cases to Consider:
+- What happens if item becomes out-of-stock during checkout?
+- What if payment gateway is down?
+- What if user closes browser during payment processing?
+- What if promo code expires while user is in checkout?
+- What if shipping address is invalid but passes initial validation?
+- What if cart total becomes $0 after applying promo code?
+
+Acceptance Criteria:
+- All payment methods successfully process transactions
+- Promo codes apply correctly in all scenarios
+- Order confirmation emails are received
+- No duplicate orders created
+- Cart persistence works across devices
+- All error scenarios handled gracefully

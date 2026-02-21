@@ -1,0 +1,129 @@
+Requirement ID: REQ-2026-FILE-004
+Title: Multi-Format File Upload System
+
+Description:
+Develop a robust file upload system supporting multiple file formats with validation, virus scanning, and cloud storage integration.
+
+Functional Requirements:
+
+1. Supported File Types
+   - Documents: PDF, DOCX, XLSX, TXT, CSV
+   - Images: JPG, PNG, GIF, SVG, WEBP
+   - Videos: MP4, MOV, AVI (max 500MB)
+   - Archives: ZIP, RAR, 7Z
+   - Maximum file size: 100MB (except videos)
+
+2. Upload Methods
+   - Single file upload via form
+   - Multiple file upload (up to 10 files simultaneously)
+   - Drag and drop interface
+   - Copy-paste from clipboard (images only)
+   - Resumable uploads for files > 10MB
+
+3. File Validation
+   - Verify file extension matches MIME type
+   - Check file size before upload starts
+   - Scan for malware/viruses
+   - Validate image dimensions (min: 100x100, max: 10000x10000)
+   - Check for corrupted files
+   - Reject executable files (.exe, .bat, .sh, .jar)
+
+4. Upload Progress
+   - Real-time progress bar
+   - Upload speed indicator
+   - Estimated time remaining
+   - Ability to cancel upload
+   - Resume interrupted uploads
+   - Batch upload progress for multiple files
+
+5. Post-Upload Processing
+   - Generate thumbnails for images (200x200, 800x800)
+   - Extract metadata (file size, dimensions, creation date)
+   - Optimize images (compress without quality loss)
+   - Generate preview for documents (first page as image)
+   - Index file content for search (text files only)
+
+6. Storage Management
+   - Store files in cloud storage (S3 compatible)
+   - Generate unique file identifiers (UUID)
+   - Organize by user and upload date
+   - Maintain original filename and sanitized version
+   - Implement file versioning (keep last 5 versions)
+   - Auto-delete files after 365 days of inactivity
+
+7. Access Control
+   - Private files: only uploader can access
+   - Shared files: specific users or public link
+   - Time-limited access links (1 hour to 30 days)
+   - Password-protected file sharing
+   - Download tracking and analytics
+
+8. Error Scenarios
+   - Insufficient storage space
+   - Network interruption during upload
+   - Virus detected in file
+   - File format not supported
+   - Duplicate file upload
+   - Storage service unavailable
+
+Non-Functional Requirements:
+
+1. Performance
+   - Upload speed: utilize full bandwidth
+   - Concurrent uploads: 100 users simultaneously
+   - Thumbnail generation: < 5 seconds
+   - Virus scan: < 30 seconds for files < 50MB
+
+2. Security
+   - All uploads over HTTPS
+   - Signed URLs for file access (expire after use)
+   - Prevent directory traversal attacks
+   - Sanitize filenames (remove ../.. patterns)
+   - Rate limiting: 50 uploads per hour per user
+
+3. Reliability
+   - 99.9% upload success rate
+   - Automatic retry on transient failures
+   - Data integrity checks (checksum verification)
+   - Backup uploads to secondary storage
+
+Edge Cases and Negative Tests:
+- Upload file with 0 bytes
+- Upload file with only whitespace in name
+- Upload file with name length > 255 characters
+- Upload file with special characters: <>/\|:*?"
+- Upload file with same name as existing file
+- Upload multiple files with identical names
+- Cancel upload immediately after starting
+- Cancel upload at 99% completion
+- Network disconnects at random percentage
+- User closes browser during upload
+- Attempt to upload .exe renamed to .txt
+- Attempt to upload malicious file
+- Upload file that appears as image but is executable
+- Upload extremely large file (> max size limit)
+- Upload when storage quota exceeded
+- Upload with corrupted HTTP request
+- Upload with tampered Content-Type header
+- Simultaneous uploads of same file
+- Upload when virus scanner is offline
+- Upload file with filename in non-Latin characters (中文, العربية, עברית)
+- Upload file from slow network (simulate 2G speed)
+- Upload file larger than available disk space
+- Attempt SQL injection via filename
+- Attempt XSS via filename
+- Upload .svg with embedded JavaScript
+- Upload zip bomb (small file that expands massively)
+- Upload file that claims to be smaller than actual size
+- Upload during scheduled maintenance window
+
+Acceptance Criteria:
+- All supported file types upload successfully
+- All unsupported/malicious files rejected
+- Upload progress accurately reflects actual progress
+- All uploaded files are virus-free
+- Thumbnails generated for all images
+- No data loss during upload or storage
+- All edge cases handled gracefully with clear error messages
+- Resume functionality works after network interruption
+- Security vulnerabilities tested and mitigated

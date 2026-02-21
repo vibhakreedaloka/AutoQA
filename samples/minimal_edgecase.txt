@@ -1,0 +1,55 @@
+Requirement ID: REQ-2026-EDGE-006
+Title: Simple Login with Edge Cases
+
+Description:
+Basic user login with username and password.
+
+Functional Requirements:
+
+1. Login Form
+   - Username field (required)
+   - Password field (required, masked)
+   - Remember me checkbox
+   - Login button
+
+2. Validation
+   - Username: 3-50 characters
+   - Password: minimum 8 characters
+   - Show error for empty fields
+
+3. Authentication
+   - Check credentials against database
+   - Lock account after 5 failed attempts
+   - Redirect to dashboard on success
+
+Edge Cases:
+- Username with spaces
+- Password with spaces
+- Case sensitivity (test@TEST.com vs test@test.com)
+- SQL injection: ' OR '1'='1
+- XSS: <script>alert('xss')</script>
+- Very long username (1000+ characters)
+- Very long password (10000+ characters)
+- Null username
+- Null password
+- Unicode characters in username: 用户
+- Emoji in password: pass🔒word
+- Copy-paste password (with extra whitespace)
+- Rapid successive login attempts (DDOS)
+- Login with expired session
+- Login from multiple devices simultaneously
+- Login during password reset process
+- Login with deactivated account
+- Login with account that doesn't exist
+- Network timeout during authentication
+- Database unavailable during authentication
+- Remember me checkbox checked but cookies disabled
+- Back button after logout
+- Login redirect to malicious URL
+
+Acceptance Criteria:
+- Valid credentials result in successful login
+- Invalid credentials show appropriate error
+- Account locks after 5 failed attempts
+- No security vulnerabilities
+- All edge cases handled without crashes
