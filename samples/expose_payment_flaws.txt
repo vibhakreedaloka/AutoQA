@@ -1,0 +1,37 @@
+Requirement ID: REQ-2026-FLAW-001
+Title: Payment Processing System
+
+Description:
+Process credit card payments with validation and fraud detection.
+
+Functional Requirements:
+
+1. Card Validation
+   - Accept Visa, Mastercard, Amex
+   - Validate card number using Luhn algorithm
+   - CVV must be 3 digits (4 for Amex)
+   - Expiry date must be future date
+   - Cardholder name required
+
+2. Payment Processing
+   - Charge amount must be > $0.01
+   - Maximum single transaction: $10,000
+   - Process payment through payment gateway
+   - Return transaction ID on success
+   - Return error code on failure
+
+3. Fraud Detection
+   - Flag transactions > $5,000 for review
+   - Block cards with 3+ failed attempts in 24 hours
+   - Verify billing address matches card
+   - Check IP geolocation against billing country
+
+Non-Functional Requirements:
+- Process payment within 3 seconds
+- 99.99% uptime required
+- PCI-DSS compliance mandatory
+
+Acceptance Criteria:
+- Valid payments processed successfully
+- Invalid payments rejected with clear error
+- Fraud detection prevents suspicious transactions

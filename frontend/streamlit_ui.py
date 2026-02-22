@@ -140,7 +140,7 @@ def generate_test_cases(requirement_text: str) -> None:
             test_cases = tc_generator.run(scenarios)
             
             validator = ValidationAgent()
-            test_suite = validator.run(test_cases, total_requirements=len(parsed_reqs.get('functional_requirements', [1])))
+            test_suite = validator.run(test_cases, parsed_reqs)
             
             st.session_state['test_suite'] = test_suite
             
