@@ -4,10 +4,12 @@ from .requirement_parser import RequirementParser
 from .scenario_generator import ScenarioGenerator
 from .test_case_generator import TestCaseGenerator
 from .validation_agent import ValidationAgent
+from .risk_analyzer import RiskAnalyzer
 
 __all__ = [
     "RequirementParser",
     "ScenarioGenerator",
     "TestCaseGenerator",
     "ValidationAgent",
+    "RiskAnalyzer",
 ]

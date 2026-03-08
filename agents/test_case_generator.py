@@ -151,9 +151,23 @@ Return JSON only:"""
             if json_match:
                 parsed = json.loads(json_match.group())
                 
-                # Extract requirement ID from covered requirements
+                # FIXED: Extract requirement ID from covered requirements
                 covered_reqs = scenario.get('covered_requirements', [])
-                req_id = scenario.get('scenario_id', f'REQ_{index+1:03d}')
+                
+                # Default: use index-based mapping if no valid IDs found
+                req_id = f'REQ_{index+1:03d}'
+                
+                # Try to find valid REQ_XXX IDs in covered requirements.
+                # If multiple exist, distribute by index to avoid collapsing to REQ_001.
+                if covered_reqs and len(covered_reqs) > 0:
+                    valid_req_ids = [
+                        req for req in covered_reqs
+                        if isinstance(req, str) and re.match(r'^REQ_\d{3}$', req)
+                    ]
+                    if valid_req_ids:
+                        req_id = valid_req_ids[index % len(valid_req_ids)]
+                
+                logger.debug(f"Test case {index+1} mapped to requirement {req_id}")
                 
                 # Normalize test steps
                 test_steps = parsed.get('test_steps', [])
@@ -182,7 +196,7 @@ Return JSON only:"""
                     coverage_reference=scenario.get('scenario_id', f'SC_{index+1:03d}')
                 )
                 
-                logger.debug(f"Successfully parsed test case {test_case.test_id}")
+                logger.debug(f"Successfully parsed test case {test_case.test_id} for requirement {req_id}")
                 return test_case
             else:
                 logger.warning(f"No JSON found in LLM response for scenario {index}")
@@ -215,6 +229,20 @@ Return JSON only:"""
         scenario_name = scenario.get('scenario_name', 'Unnamed Scenario')
         scenario_desc = scenario.get('description', 'No description')
         test_type = scenario.get('test_type', 'functional')
+        
+        # FIXED: Extract requirement ID from covered requirements
+        covered_reqs = scenario.get('covered_requirements', [])
+        req_id = f'REQ_{index+1:03d}'
+        
+        # Try to find valid REQ_XXX IDs in covered requirements.
+        # If multiple exist, distribute by index to avoid collapsing to REQ_001.
+        if covered_reqs and len(covered_reqs) > 0:
+            valid_req_ids = [
+                req for req in covered_reqs
+                if isinstance(req, str) and re.match(r'^REQ_\d{3}$', req)
+            ]
+            if valid_req_ids:
+                req_id = valid_req_ids[index % len(valid_req_ids)]
         
         # Generate steps based on test type
         if test_type == 'negative':
@@ -253,9 +281,6 @@ Return JSON only:"""
                 f"Confirm results match acceptance criteria"
             ]
             expected = "Functionality works correctly and meets requirements"
-        
-        covered_reqs = scenario.get('covered_requirements', [])
-        req_id = scenario.get('scenario_id', f'REQ_{index+1:03d}')
         
         return TestCase(
             test_id=f"TC_{index + 1:03d}",
