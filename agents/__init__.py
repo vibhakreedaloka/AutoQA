@@ -5,6 +5,7 @@ from .scenario_generator import ScenarioGenerator
 from .test_case_generator import TestCaseGenerator
 from .validation_agent import ValidationAgent
 from .risk_analyzer import RiskAnalyzer
+from .playwright_script_generator import PlaywrightScriptGenerator
 
 __all__ = [
     "RequirementParser",
@@ -12,4 +13,5 @@ __all__ = [
     "TestCaseGenerator",
     "ValidationAgent",
     "RiskAnalyzer",
+    "PlaywrightScriptGenerator"
 ]

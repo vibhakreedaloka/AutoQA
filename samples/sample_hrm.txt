@@ -1,0 +1,8 @@
+Requirement: Employee Search and Filter
+
+Test Steps:
+1. Navigate to PIM (Employee Management) module
+2. Search for employee named "Peter"
+3. Filter by department "Engineering"
+4. Verify search results display
+5. Export results to Excel

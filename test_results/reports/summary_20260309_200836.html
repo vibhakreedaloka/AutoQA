@@ -1,0 +1,453 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OrangeHRM Test Suite - Test Report</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 40px;
+            background: #f8f9fa;
+        }
+        .metric {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        .metric:hover {
+            transform: translateY(-5px);
+        }
+        .metric-value {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .metric-label {
+            color: #6c757d;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+        }
+        .metric.passed .metric-value { color: #28a745; }
+        .metric.failed .metric-value { color: #dc3545; }
+        .metric.skipped .metric-value { color: #ffc107; }
+        .metric.total .metric-value { color: #007bff; }
+        .pass-rate {
+            padding: 30px 40px;
+            background: white;
+            border-top: 3px solid #dee2e6;
+        }
+        .pass-rate-bar {
+            background: #e9ecef;
+            height: 40px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+        .pass-rate-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #28a745 0%, #20c997 100%);
+            transition: width 1s ease-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        .tests {
+            padding: 40px;
+        }
+        .tests h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .test-item {
+            background: #f8f9fa;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #dee2e6;
+        }
+        .test-item.passed {
+            border-left-color: #28a745;
+            background: #d4edda;
+        }
+        .test-item.failed {
+            border-left-color: #dc3545;
+            background: #f8d7da;
+        }
+        .test-item.skipped {
+            border-left-color: #ffc107;
+            background: #fff3cd;
+        }
+        .test-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 1.1em;
+        }
+        .test-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-left: 10px;
+        }
+        .test-status.passed {
+            background: #28a745;
+            color: white;
+        }
+        .test-status.failed {
+            background: #dc3545;
+            color: white;
+        }
+        .test-status.skipped {
+            background: #ffc107;
+            color: #333;
+        }
+        .test-duration {
+            color: #6c757d;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        .test-error {
+            margin-top: 10px;
+            padding: 15px;
+            background: white;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            color: #721c24;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .footer {
+            background: #343a40;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎭 OrangeHRM Test Suite</h1>
+            <p>Generated on 2026-03-09 20:08:36</p>
+        </div>
+
+        <div class="summary">
+            <div class="metric total">
+                <div class="metric-label">Total Tests</div>
+                <div class="metric-value">9</div>
+            </div>
+            <div class="metric passed">
+                <div class="metric-label">Passed</div>
+                <div class="metric-value">1</div>
+            </div>
+            <div class="metric failed">
+                <div class="metric-label">Failed</div>
+                <div class="metric-value">8</div>
+            </div>
+            <div class="metric skipped">
+                <div class="metric-label">Skipped</div>
+                <div class="metric-value">0</div>
+            </div>
+        </div>
+
+        <div class="pass-rate">
+            <h3 style="margin-bottom: 15px;">Pass Rate</h3>
+            <div class="pass-rate-bar">
+                <div class="pass-rate-fill" style="width: 11.11111111111111%;">
+                    11.1%
+                </div>
+            </div>
+        </div>
+
+        <div class="tests">
+            <h2>Test Results (9)</h2>
+            
+                
+                <div class="test-item failed">
+                    <div class="test-name">
+                        generated_scripts/test_tc_001.py::test_tc_001[chromium]
+                        <span class="test-status failed">failed</span>
+                    </div>
+                    <div class="test-duration">
+                        ⏱️ Duration: 0.00s
+                    </div>
+                    
+                    <div class="test-error">generated_scripts/test_tc_001.py:9: in test_tc_001
+    expect(page.locator('nav')).to_be_visible()
+qaaiaautomation/lib/python3.11/site-packages/playwright/_impl/_locator.py:703: in _expect
+    result = await self._frame._channel.send_return_as_dict(
+qaaiaautomation/lib/python3.11/site-packages/playwright/_impl/_connection.py:64: in send_return_as_dict
+    return await self._connection.wrap_api_call(
+qaaiaautomation/lib/python3.11/site-packages/playwright/_impl/_connection.py:520: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.Error: LocatorAssertions.to_be_visible: Error: strict mode violation: locator("nav") resolved to 2 elements:
+E       1) <nav role="navigation" data-v-5b6b3cf3="" class="oxd-navbar-nav" aria-label="Sidepanel">…</nav> aka get_by_label("Sidepanel")
+E       2) <nav role="navigation" data-v-5327b38a="" data-v-c286b6e5="" aria-label="Topbar Menu" class="oxd-topbar-body-nav">…</nav> aka get_by_label("Topbar Menu")
+E   
+E   Call log:
+E   LocatorAssertions.to_be_visible with timeout 5000ms
+E     - waiting for locator("nav")</div>
+                    
+                </div>
+                
+                <div class="test-item failed">
+                    <div class="test-name">
+                        generated_scripts/test_tc_002.py::test_tc_002[chromium]
+                        <span class="test-status failed">failed</span>
+                    </div>
+                    <div class="test-duration">
+                        ⏱️ Duration: 0.00s
+                    </div>
+                    
+                    <div class="test-error">generated_scripts/test_tc_002.py:21: in test_tc_002
+    expect(page.locator('.oxd-table-body')).to_have_count(1)
+E   AssertionError: Locator expected to have count '1'
+E   Actual value: 0 
+E   Call log:
+E   LocatorAssertions.to_have_count with timeout 5000ms
+E     - waiting for locator(".oxd-table-body")
+E     -   locator resolved to 0 elements
+E     -   unexpected value "0"
+E     -   locator resolved to 0 elements
+E     -   unexpected value "0"
+E     -   locator resolved to 0 elements
+E     -   unexpected value "0"
+E     -   locator resolved to 0 elements
+E     -   unexpected value "0"
+E     -   locator resolved to 0 elements
+E     -   unexpected value "0"
+E     -   locator resolved to 0 elements
+E     -   unexpected value "0"
+E     -   locator resolved to 0 elements
+E     -   unexpected value "0"
+E     -   locator resolved to 0 elements
+E     -   unexpected value "0"
+E     -   locator resolved to 0 elements
+E     -   unexpected value "0"</div>
+                    
+                </div>
+                
+                <div class="test-item passed">
+                    <div class="test-name">
+                        generated_scripts/test_tc_003.py::test_tc_003[chromium]
+                        <span class="test-status passed">passed</span>
+                    </div>
+                    <div class="test-duration">
+                        ⏱️ Duration: 0.00s
+                    </div>
+                    
+                </div>
+                
+                <div class="test-item failed">
+                    <div class="test-name">
+                        generated_scripts/test_tc_004.py::test_tc_004[chromium]
+                        <span class="test-status failed">failed</span>
+                    </div>
+                    <div class="test-duration">
+                        ⏱️ Duration: 0.00s
+                    </div>
+                    
+                    <div class="test-error">generated_scripts/test_tc_004.py:9: in test_tc_004
+    page.click('button:has-text("Export")')
+qaaiaautomation/lib/python3.11/site-packages/playwright/sync_api/_generated.py:9905: in click
+    self._sync(
+qaaiaautomation/lib/python3.11/site-packages/playwright/_impl/_page.py:828: in click
+    return await self._main_frame.click(**locals_to_params(locals()))
+qaaiaautomation/lib/python3.11/site-packages/playwright/_impl/_frame.py:488: in click
+    await self._channel.send("click", locals_to_params(locals()))
+qaaiaautomation/lib/python3.11/site-packages/playwright/_impl/_connection.py:59: in send
+    return await self._connection.wrap_api_call(
+qaaiaautomation/lib/python3.11/site-packages/playwright/_impl/_connection.py:520: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TimeoutError: Page.click: Timeout 30000ms exceeded.
+E   Call log:
+E   waiting for locator("button:has-text(\"Export\")")</div>
+                    
+                </div>
+                
+                <div class="test-item failed">
+                    <div class="test-name">
+                        generated_scripts/test_tc_005.py::test_tc_005[chromium]
+                        <span class="test-status failed">failed</span>
+                    </div>
+                    <div class="test-duration">
+                        ⏱️ Duration: 0.00s
+                    </div>
+                    
+                    <div class="test-error">generated_scripts/test_tc_005.py:31: in test_tc_005
+    expect(results_area).to_have_text('No results found')
+E   AssertionError: Locator expected to have text 'No results found'
+E   Actual value: dfgsjsjdh123445 34444444029599N75 4255TlV0312A8DCo 4Ys010Z0375aaaa aaaaas2233ABHI KS2223456Ajay KumarM03932.42Alejandro Hoppe-Dibbert03922.42Alejandro Hoppe-Dibbert03942.42Alejandro Hoppe-Dibbert01715Amelia Brown0360aniket tt0395aasfasf ffff0367Ash JTyson0303bala kumarravi0292bmrtahvwhibmrtahvwhi hbfqkhjfqbhbfqkhjfqb03902.88Burdette Balistreri0320Charles Carter00392Charlotte Smith0363Christopher Mcmillan03808.10Clifton Hansen03794.98Clyde Hauck03833.96Colt Fahey0290dhbrukkuzldhbrukkuzl ibuvlwtfsfibuvlwtfsf0294DHINA KARANP09557Emily Jones1235FName MnameLName0373Fname MnameLnameATPValueftdkux ltsxgyATPValuefthnvn ltwrrtATPValuefthnvn ltwrrtATPValuefthyfv ltrhtmATPValueftioiu ltpugrATPValueftioiu ltpugrATPValueftioiu ltpugrATPValueftioiu ltpugrATPValueftndlm ltdyyfATPValueftpjte ltpzkjATPValueftyseo ltzbbpATPValueftyseo ltzbbpATPValueftyseo ltzbbpATPValueftyseo ltzbbpATPValueftyseo ltzbbpATPValueftyseo ltzbbp0315hhhh hh0365James Butler03704.78Jazmyne Runolfsson03895.53Jeannie Grant03875.53Jeannie Grant0367010Jobin MathewSam0399John Tester 
+E   Call log:
+E   LocatorAssertions.to_have_text with timeout 5000ms
+E     - waiting for locator(".oxd-table-body")
+E     -   locator resolved to <div role="rowgroup" data-v-8bca8bf7="" data-v-f2168256="" class="oxd-table-body">…</div>
+E     -   unexpected value "dfgsjsjdh123445 34444444029599N75 4255TlV0312A8DCo 4Ys010Z0375aaaa aaaaas2233ABHI KS2223456Ajay KumarM03942.42Alejandro Hoppe-Dibbert03932.42Alejandro Hoppe-Dibbert03922.42Alejandro Hoppe-Dibbert01715Amelia Brown0360aniket tt0395aasfasf ffff0367Ash JTyson0303bala kumarravi0292bmrtahvwhibmrtahvwhi hbfqkhjfqbhbfqkhjfqb03902.88Burdette Balistreri0320Charles Carter00392Charlotte Smith0363Christopher Mcmillan03808.10Clifton Hansen03794.98Clyde Hauck03833.96Colt Fahey0290dhbrukkuzldhbrukkuzl ibuvlwtfsfibuvlwtfsf0294DHINA KARANP09557Emily Jones0373Fname MnameLname1235FName MnameLNameATPValueftdkux ltsxgyATPValuefthnvn ltwrrtATPValuefthnvn ltwrrtATPValuefthyfv ltrhtmATPValueftioiu ltpugrATPValueftioiu ltpugrATPValueftioiu ltpugrATPValueftioiu ltpugrATPValueftndlm ltdyyfATPValueftpjte ltpzkjATPValueftyseo ltzbbpATPValueftyseo ltzbbpATPValueftyseo ltzbbpATPValueftyseo ltzbbpATPValueftyseo ltzbbpATPValueftyseo ltzbbp0315hhhh hh0365James Butler03704.78Jazmyne Runolfsson03895.53Jeannie Grant03875.53Jeannie Grant0367010Jobin MathewSam0387John Doe"
+E     -   locator resolved to <div role="rowgroup" data-v-8bca8bf7="" data-v-f2168256="" class="oxd-table-body">…</div>
+E     -   unexpected value "dfgsjsjdh123445 34444444029599N75 4255TlV0312A8DCo 4Ys010Z0375aaaa aaaaas2233ABHI KS2223456Ajay KumarM03942.42Alejandro Hoppe-Dibbert03932.42Alejandro Hoppe-Dibbert03922.42Alejandro Hoppe-Dibbert01715Amelia Brown0360aniket tt0395aasfasf ffff0367Ash JTyson0303bala kumarravi0292bmrtahvwhibmrtahvwhi hbfqkhjfqbhbfqkhjfqb03902.88Burdette Balistreri0320Charles Carter00392Charlotte Smith0363Christopher Mcmillan03808.10Clifton Hansen03794.98Clyde Hauck03833.96Colt Fahey0290dhbrukkuzldhbrukkuzl ibuvlwtfsfibuvlwtfsf0294DHINA KARANP09557Emily Jones0373Fname MnameLname1235FName MnameLNameATPValueftdkux ltsxgyATPValuefthnvn ltwrrtATPValuefthnvn ltwrrtATPValuefthyfv ltrhtmATPValueftioiu ltpugrATPValueftioiu ltpugrATPValueftioiu ltpugrATPValueftioiu ltpugrATPValueftndlm ltdyyfATPValueftpjte ltpzkjATPValueftyseo ltzbbpATPValueftyseo ltzbbpATPValueftyseo ltzbbpATPValueftyseo ltzbbpATPValueftyseo ltzbbpATPValueftyseo ltzbbp0315hhhh hh0365James Butler03704.78Jazmyne Runolfsson03895.53Jeannie Grant03875.53Jeannie Grant0367010Jobin MathewSam0387John Doe"
+E     -   locator resolved to <div role="rowgroup" data-v-8bca8bf7="" data-v-f2168256="" class="oxd-table-body">…</div>
+E     -   unexpected value "dfgsjsjdh123445 34444444029599N75 4255TlV0312A8DCo 4Ys010Z0375aaaa aaaaas2233ABHI KS2223456Ajay KumarM03932.42Alejandro Hoppe-Dibbert03922.42Alejandro Hoppe-Dibbert03942.42Alejandro Hoppe-Dibbert01715Amelia Brown0360aniket tt0395aasfasf ffff0367Ash JTyson0303bala kumarravi0292bmrtahvwhibmrtahvwhi hbfqkhjfqbhbfqkhjfqb03902.88Burdette Balistreri0320Charles Carter00392Charlotte Smith0363Christopher Mcmillan03808.10Clifton Hansen03794.98Clyde Hauck03833.96Colt Fahey0290dhbrukkuzldhbrukkuzl ibuvlwtfsfibuvlwtfsf0294DHINA KARANP09557Emily Jones1235FName MnameLName0373Fname MnameLnameATPValueftdkux ltsxgyATPValuefthnvn ltwrrtATPValuefthnvn ltwrrtATPValuefthyfv ltrhtmATPValueftioiu ltpugrATPValueftioiu ltpugrATPValueftioiu ltpugrATPValueftioiu ltpugrATPValueftndlm ltdyyfATPValueftpjte ltpzkjATPValueftyseo ltzbbpATPValueftyseo ltzbbpATPValueftyseo ltzbbpATPValueftyseo ltzbbpATPValueftyseo ltzbbpATPValueftyseo ltzbbp0315hhhh hh0365James Butler03704.78Jazmyne Runolfsson03895.53Jeannie Grant03875.53Jeannie Grant0367010Jobin MathewSam0399John Tester"
+E     -   locator resolved to <div role="rowgroup" data-v-8bca8bf7="" data-v-f2168256="" class="oxd-table-body">…</div>
+E     -   unexpected value "dfgsjsjdh123445 34444444029599N75 4255TlV0312A8DCo 4Ys010Z0375aaaa aaaaas2233ABHI KS2223456Ajay KumarM03932.42Alejandro Hoppe-Dibbert03922.42Alejandro Hoppe-Dibbert03942.42Alejandro Hoppe-Dibbert01715Amelia Brown0360aniket tt0395aasfasf ffff0367Ash JTyson0303bala kumarravi0292bmrtahvwhibmrtahvwhi hbfqkhjfqbhbfqkhjfqb03902.88Burdette Balistreri0320Charles Carter00392Charlotte Smith0363Christopher Mcmillan03808.10Clifton Hansen03794.98Clyde Hauck03833.96Colt Fahey0290dhbrukkuzldhbrukkuzl ibuvlwtfsfibuvlwtfsf0294DHINA KARANP09557Emily Jones1235FName MnameLName0373Fname MnameLnameATPValueftdkux ltsxgyATPValuefthnvn ltwrrtATPValuefthnvn ltwrrtATPValuefthyfv ltrhtmATPValueftioiu ltpugrATPValueftioiu ltpugrATPValueftioiu ltpugrATPValueftioiu ltpugrATPValueftndlm ltdyyfATPValueftpjte ltpzkjATPValueftyseo ltzbbpATPValueftyseo ltzbbpATPValueftyseo ltzbbpATPValueftyseo ltzbbpATPValueftyseo ltzbbpATPValueftyseo ltzbbp0315hhhh hh0365James Butler03704.78Jazmyne Runolfsson03895.53Jeannie Grant03875.53Jeannie Grant0367010Jobin MathewSam0399John Tester"</div>
+                    
+                </div>
+                
+                <div class="test-item failed">
+                    <div class="test-name">
+                        generated_scripts/test_tc_006.py::test_tc_006[chromium]
+                        <span class="test-status failed">failed</span>
+                    </div>
+                    <div class="test-duration">
+                        ⏱️ Duration: 0.00s
+                    </div>
+                    
+                    <div class="test-error">generated_scripts/test_tc_006.py:19: in test_tc_006
+    page.click('label:has-text("Department") + div')
+qaaiaautomation/lib/python3.11/site-packages/playwright/sync_api/_generated.py:9905: in click
+    self._sync(
+qaaiaautomation/lib/python3.11/site-packages/playwright/_impl/_page.py:828: in click
+    return await self._main_frame.click(**locals_to_params(locals()))
+qaaiaautomation/lib/python3.11/site-packages/playwright/_impl/_frame.py:488: in click
+    await self._channel.send("click", locals_to_params(locals()))
+qaaiaautomation/lib/python3.11/site-packages/playwright/_impl/_connection.py:59: in send
+    return await self._connection.wrap_api_call(
+qaaiaautomation/lib/python3.11/site-packages/playwright/_impl/_connection.py:520: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TimeoutError: Page.click: Timeout 30000ms exceeded.
+E   Call log:
+E   waiting for locator("label:has-text(\"Department\") + div")</div>
+                    
+                </div>
+                
+                <div class="test-item failed">
+                    <div class="test-name">
+                        generated_scripts/test_tc_007.py::test_tc_007[chromium]
+                        <span class="test-status failed">failed</span>
+                    </div>
+                    <div class="test-duration">
+                        ⏱️ Duration: 0.00s
+                    </div>
+                    
+                    <div class="test-error">generated_scripts/test_tc_007.py:26: in test_tc_007
+    expect(page.locator('.oxd-table-body')).to_be_visible()
+E   AssertionError: Locator expected to be visible
+E   Actual value: <element(s) not found> 
+E   Call log:
+E   LocatorAssertions.to_be_visible with timeout 5000ms
+E     - waiting for locator(".oxd-table-body")</div>
+                    
+                </div>
+                
+                <div class="test-item failed">
+                    <div class="test-name">
+                        generated_scripts/test_tc_008.py::test_tc_008[chromium]
+                        <span class="test-status failed">failed</span>
+                    </div>
+                    <div class="test-duration">
+                        ⏱️ Duration: 0.00s
+                    </div>
+                    
+                    <div class="test-error">generated_scripts/test_tc_008.py:36: in test_tc_008
+    results_locator.wait_for(state='visible', timeout=2000)
+qaaiaautomation/lib/python3.11/site-packages/playwright/sync_api/_generated.py:17736: in wait_for
+    self._sync(self._impl_obj.wait_for(timeout=timeout, state=state))
+qaaiaautomation/lib/python3.11/site-packages/playwright/_impl/_locator.py:670: in wait_for
+    await self._frame.wait_for_selector(
+qaaiaautomation/lib/python3.11/site-packages/playwright/_impl/_frame.py:323: in wait_for_selector
+    await self._channel.send("waitForSelector", locals_to_params(locals()))
+qaaiaautomation/lib/python3.11/site-packages/playwright/_impl/_connection.py:59: in send
+    return await self._connection.wrap_api_call(
+qaaiaautomation/lib/python3.11/site-packages/playwright/_impl/_connection.py:520: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 2000ms exceeded.
+E   Call log:
+E   waiting for locator(".oxd-table-body") to be visible</div>
+                    
+                </div>
+                
+                <div class="test-item failed">
+                    <div class="test-name">
+                        generated_scripts/test_tc_009.py::test_tc_009[chromium]
+                        <span class="test-status failed">failed</span>
+                    </div>
+                    <div class="test-duration">
+                        ⏱️ Duration: 0.00s
+                    </div>
+                    
+                    <div class="test-error">generated_scripts/test_tc_009.py:14: in test_tc_009
+    page.click('button:has-text("Export")')
+qaaiaautomation/lib/python3.11/site-packages/playwright/sync_api/_generated.py:9905: in click
+    self._sync(
+qaaiaautomation/lib/python3.11/site-packages/playwright/_impl/_page.py:828: in click
+    return await self._main_frame.click(**locals_to_params(locals()))
+qaaiaautomation/lib/python3.11/site-packages/playwright/_impl/_frame.py:488: in click
+    await self._channel.send("click", locals_to_params(locals()))
+qaaiaautomation/lib/python3.11/site-packages/playwright/_impl/_connection.py:59: in send
+    return await self._connection.wrap_api_call(
+qaaiaautomation/lib/python3.11/site-packages/playwright/_impl/_connection.py:520: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TimeoutError: Page.click: Timeout 30000ms exceeded.
+E   Call log:
+E   waiting for locator("button:has-text(\"Export\")")</div>
+                    
+                </div>
+                
+            
+        </div>
+
+        <div class="footer">
+            <p>Generated by AI-Driven Test Case Generation System</p>
+            <p>Total Execution Time: 497.55s</p>
+        </div>
+    </div>
+</body>
+</html>
+        
