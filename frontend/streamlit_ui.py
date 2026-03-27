@@ -410,6 +410,7 @@ def render_analytics_tab() -> None:
                 return ['background-color: #f8d7da'] * len(row)
         
         styled_df = df_coverage.style.apply(highlight_status, axis=1)
+        styled_df = styled_df.set_properties(**{"color": "#111"})
         st.dataframe(styled_df, use_container_width=True, hide_index=True)
     else:
         st.info("No coverage data available")
